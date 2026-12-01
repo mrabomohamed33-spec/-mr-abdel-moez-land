@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr Abdel Moez - Comprehensive Land Calculator</title>
+<style>
+:root{--navy:#14243a;--navy2:#233d5b;--gold:#d6a84f;--bg:#eef2f7;--ink:#172235;--muted:#65748b;--line:#d8e0ea;--green:#087f5b;--soft:#f7f9fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(125deg,var(--navy),var(--navy2));color:#fff;padding:24px 16px;text-align:center;border-bottom:5px solid var(--gold)}
+header h1{font-size:clamp(22px,4vw,31px);margin:0 0 6px;letter-spacing:.2px}
+header p{margin:0;color:#dce5f1;font-size:14px}
+.wrap{max-width:1080px;margin:20px auto;padding:0 14px 32px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 14px;scrollbar-width:thin}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 17px;font-weight:bold;color:var(--navy);cursor:pointer;box-shadow:0 2px 6px #1c35500a;transition:.15s}
+.tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 4px 12px #14243a24}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:0 5px 18px #1c35500b}
+h2{font-size:20px;color:var(--navy);margin:0 0 18px;padding-bottom:11px;border-bottom:1px solid #e8edf3}
+h3{font-size:16px;margin:0 0 12px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:end}
+.grid>div{min-width:0;background:#fbfcfe;border:1px solid #e8edf3;border-radius:12px;padding:11px}
+label{display:flex;align-items:center;min-height:36px;font-size:13px;font-weight:bold;color:#40516a;margin-bottom:7px;line-height:1.45}
+input,select{display:block;width:100%;min-width:0;height:47px;padding:10px 12px;border:1px solid #c7d2df;border-radius:10px;font-size:16px;background:#fff;color:#152238;text-align:center}
+input:focus,select:focus{outline:3px solid #d6a84f40;border-color:var(--gold)}
+input[type=number]{font-variant-numeric:tabular-nums}
+button.action{border:0;border-radius:11px;padding:13px 19px;background:var(--navy);color:#fff;font-weight:bold;cursor:pointer;min-height:45px}
+button.action:active,.tabs button:active{transform:translateY(1px)}
+button.secondary{background:#e8edf4;color:var(--navy)}button.gold{background:var(--gold);color:#172235}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.result{background:linear-gradient(180deg,#f8fafc,#f2f6fa);border:1px solid #dce5ef;border-radius:14px;padding:16px;margin-top:16px;overflow-wrap:anywhere}
+.result strong{display:block;color:var(--green);font-size:22px;padding:5px 0}
+.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0;text-align:center}
+.tile small{display:block;color:var(--muted);margin-bottom:7px;line-height:1.4}
+.tile b{font-size:16px;overflow-wrap:anywhere;color:var(--navy);font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:12px;line-height:1.9;margin-bottom:0}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:11px 9px;text-align:center}
+th{background:#edf2f7;color:var(--navy);font-size:13px}
+tr:last-child td{border-bottom:0}
+.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.keypad button{padding:15px 5px;border:1px solid var(--line);background:#fff;border-radius:11px;font-size:19px;font-weight:bold;cursor:pointer;box-shadow:0 2px 5px #1c355008}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:23px}.result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{padding:0 10px 25px}.card{padding:14px;border-radius:14px}.tabs button{padding:11px 13px;font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid>div{padding:9px}label{font-size:12px;min-height:42px}input,select{height:44px;font-size:15px}.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile b{font-size:14px}.actions button{flex:1 1 42%}}
+@media(max-width:350px){.grid{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><h1>Mr Abdel Moez</h1><p>الآلة الحاسبة الشاملة لقياس الأراضي وتحويل الوحدات</p></header>
+<div class="wrap">
+<div class="tabs" id="tabs">
+<button class="active" data-tab="land">حاسبة المساحة</button>
+<button data-tab="length">تحويل الأطوال</button>
+<button data-tab="area">تحويل المساحات</button>
+<button data-tab="reverse">العكس والمساحة المطلوبة</button>
+<button data-tab="standards">جدول الوحدات</button>
+<button data-tab="history">السجل</button>
+</div>
+
+<section class="panel active" id="land">
+<div class="card">
+<h2>حاسبة المساحة — إدخال القبضات والطول الآخر</h2>
+<div class="grid">
+<div><label>عدد القبضات الكاملة للضلع الأول</label><input id="grips" type="number" min="0" step="1" value="2"></div>
+<div><label>عدد أجزاء القبضة (من 24)</label><input id="parts" type="number" min="0" max="23" step="1" value="9"></div>
+<div><label>نوع القبضة</label><select id="gripMode"><option value="14.5">القبضة العرفية 14.5 سم</option><option value="14.5833333333">القبضة الدقيقة (3.5م ÷ 24)</option></select></div>
+<div><label>الضلع الثاني — القيمة</label><input id="side2" type="number" min="0" step="any" value="10"></div>
+<div><label>وحدة الضلع الثاني</label><select id="side2Unit"><option value="m">متر</option><option value="cm">سنتيمتر</option><option value="qasabah">قصبة</option><option value="grip">قبضة</option></select></div>
+</div>
+<div class="actions"><button class="action" onclick="calcLand()">احسب المساحة</button><button class="action secondary" onclick="swapLand()">اعكس الضلعين</button><button class="action secondary" onclick="clearLand()">مسح</button></div>
+<div class="result" id="landResult">أدخل الأبعاد ثم اضغط احسب المساحة.</div>
+<p class="note">يُحسب الجزء على أساس أن القبضة مقسمة إلى 24 جزءًا متساويًا. المساحة = الضلع الأول × الضلع الثاني. التحويل المحلي: الفدان 4200 م²، القيراط 175 م²، السهم 1/24 قيراط، البهم 1/24 سهم.</p>
+</div>
+<div class="card">
+<h3>آلة إدخال سريعة</h3>
+<p class="note">اختر خانة أولًا بالضغط عليها، ثم استخدم الأزرار لإدخال الأرقام.</p>
+<div class="keypad" id="keypad">
+<button onclick="key('7')">7</button><button onclick="key('8')">8</button><button onclick="key('9')">9</button><button onclick="key('back')">⌫</button>
+<button onclick="key('4')">4</button><button onclick="key('5')">5</button><button onclick="key('6')">6</button><button onclick="key('clear')">C</button>
+<button onclick="key('1')">1</button><button onclick="key('2')">2</button><button onclick="key('3')">3</button><button onclick="key('.')">.</button>
+<button onclick="key('0')">0</button><button onclick="key('00')">00</button><button onclick="key('+')">+</button><button onclick="key('-')">-</button>
+</div>
+</div>
+</section>
+
+<section class="panel" id="length">
+<div class="card">
+<h2>محول الأطوال في الاتجاهين</h2>
+<div class="grid">
+<div><label>القيمة</label><input id="lenVal" type="number" step="any" value="2"></div>
+<div><label>من وحدة</label><select id="lenFrom">
+<option value="grip">قبضة</option><option value="part">جزء قبضة (1/24)</option><option value="qasabah">قصبة</option><option value="m">متر</option><option value="cm">سنتيمتر</option><option value="mm">ملليمتر</option></select></div>
+<div><label>إلى وحدة</label><select id="lenTo">
+<option value="cm">سنتيمتر</option><option value="m">متر</option><option value="grip">قبضة</option><option value="part">جزء قبضة</option><option value="qasabah">قصبة</option><option value="mm">ملليمتر</option></select></div>
+<div><label>معيار القبضة</label><select id="lenGrip"><option value="14.5">14.5 سم عرفية</option><option value="14.5833333333">14.5833 سم دقيقة</option></select></div>
+</div>
+<div class="actions"><button class="action" onclick="convertLength()">حوّل</button><button class="action secondary" onclick="reverseSelect('lenFrom','lenTo')">اعكس الاتجاه</button></div>
+<div class="result" id="lenResult">النتيجة تظهر هنا.</div>
+</div>
+</section>
+
+<section class="panel" id="area">
+<div class="card">
+<h2>محول المساحات في الاتجاهين</h2>
+<div class="grid">
+<div><label>القيمة</label><input id="areaVal" type="number" step="any" value="1"></div>
+<div><label>من وحدة</label><select id="areaFrom"><option value="m2">متر مربع</option><option value="feddan">فدان</option><option value="qirat">قيراط</option><option value="sahm">سهم</option><option value="bahm">بهم</option><option value="qasabah2">قصبة مربعة</option></select></div>
+<div><label>إلى وحدة</label><select id="areaTo"><option value="sahm">سهم</option><option value="m2">متر مربع</option><option value="feddan">فدان</option><option value="qirat">قيراط</option><option value="bahm">بهم</option><option value="qasabah2">قصبة مربعة</option></select></div>
+</div>
+<div class="actions"><button class="action" onclick="convertArea()">حوّل</button><button class="action secondary" onclick="reverseSelect('areaFrom','areaTo')">اعكس الاتجاه</button></div>
+<div class="result" id="areaResult">النتيجة تظهر هنا.</div>
+</div>
+</section>
+
+<section class="panel" id="reverse">
+<div class="card">
+<h2>العكس: من المساحة والضلع إلى الضلع المجهول</h2>
+<div class="grid">
+<div><label>المساحة المطلوبة</label><input id="targetArea" type="number" step="any" value="175"></div>
+<div><label>وحدة المساحة</label><select id="targetUnit"><option value="m2">متر مربع</option><option value="sahm">سهم</option><option value="qirat">قيراط</option><option value="feddan">فدان</option><option value="bahm">بهم</option></select></div>
+<div><label>الضلع المعروف — بالمتر</label><input id="knownSide" type="number" step="any" value="10"></div>
+</div>
+<div class="actions"><button class="action" onclick="calcUnknownSide()">احسب الضلع المجهول</button></div>
+<div class="result" id="reverseResult">أدخل المساحة والضلع المعروف.</div>
+</div>
+<div class="card">
+<h2>تحويل طول بالسنتيمتر إلى قبضات وأجزاء</h2>
+<div class="grid">
+<div><label>الطول بالسنتيمتر</label><input id="cmReverse" type="number" step="any" value="34.4375"></div>
+<div><label>معيار القبضة</label><select id="revGrip"><option value="14.5">14.5 سم عرفية</option><option value="14.5833333333">14.5833 سم دقيقة</option></select></div>
+</div>
+<div class="actions"><button class="action" onclick="cmToGrip()">حوّل إلى قبضات وأجزاء</button></div>
+<div class="result" id="cmReverseResult"></div>
+</div>
+</section>
+
+<section class="panel" id="standards">
+<div class="card">
+<h2>جدول الوحدات المعتمد في هذه الحاسبة</h2>
+<table><thead><tr><th>الوحدة</th><th>تعادل</th><th>ملاحظات</th></tr></thead><tbody>
+<tr><td>1 فدان</td><td>4200 م²</td><td>24 قيراط</td></tr>
+<tr><td>1 قيراط</td><td>175 م²</td><td>24 سهم</td></tr>
+<tr><td>1 سهم</td><td>7.2916667 م²</td><td>24 بهم</td></tr>
+<tr><td>1 بهم</td><td>0.3038194 م²</td><td>جزء من السهم</td></tr>
+<tr><td>1 قصبة</td><td>3.5 متر</td><td>24 قبضة دقيقة</td></tr>
+<tr><td>القبضة العرفية</td><td>14.5 سم</td><td>مقسمة إلى 24 جزءًا</td></tr>
+<tr><td>القبضة الدقيقة</td><td>14.583333 سم</td><td>3.5 متر ÷ 24</td></tr>
+<tr><td>1 جزء قبضة عرفية</td><td>0.6041667 سم</td><td>14.5 ÷ 24</td></tr>
+<tr><td>1 قصبة مربعة</td><td>12.25 م²</td><td>3.5 × 3.5</td></tr>
+</tbody></table>
+<p class="note">هذه القيم المحلية مبنية على المقاييس التي حددتها أنت، وقد تختلف وحدات القياس العرفية من منطقة لأخرى. عند حساب المساحة يجب إدخال بُعدين؛ لا يمكن تحويل طول واحد إلى مساحة وحده.</p>
+</div>
+</section>
+
+<section class="panel" id="history">
+<div class="card"><h2>سجل العمليات</h2><div class="actions"><button class="action secondary" onclick="exportHistory()">تصدير CSV</button><button class="action secondary" onclick="clearHistory()">مسح السجل</button></div><div id="historyList"></div></div>
+</section>
+<footer>Mr Abdel Moez • Land Calculator • يعمل دون إنترنت ويحفظ السجل على نفس الجهاز والمتصفح</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const gripCm=()=>Number($('gripMode')?.value||$('lenGrip')?.value||14.5);
+const areaFactors={m2:1,feddan:4200,qirat:175,sahm:175/24,bahm:175/576,qasabah2:12.25};
+const areaNames={m2:'م²',feddan:'فدان',qirat:'قيراط',sahm:'سهم',bahm:'بهم',qasabah2:'قصبة مربعة'};
+const lengthNames={grip:'قبضة',part:'جزء قبضة',qasabah:'قصبة',m:'متر',cm:'سم',mm:'مم'};
+function fmt(n,d=8){if(!Number.isFinite(n))return '—';return Number(n.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d});}
+function showArea(m2){return `<div class="result-grid">
+<div class="tile"><small>المتر المربع</small><b>${fmt(m2,6)} م²</b></div>
+<div class="tile"><small>الفدان</small><b>${fmt(m2/4200,8)}</b></div>
+<div class="tile"><small>القيراط</small><b>${fmt(m2/175,8)}</b></div>
+<div class="tile"><small>السهم</small><b>${fmt(m2/(175/24),8)}</b></div>
+<div class="tile"><small>البهم</small><b>${fmt(m2/(175/576),8)}</b></div>
+<div class="tile"><small>القصبة المربعة</small><b>${fmt(m2/12.25,8)}</b></div></div>`}
+function lengthToM(v,u,g){if(u==='m')return v;if(u==='cm')return v/100;if(u==='mm')return v/1000;if(u==='qasabah')return v*3.5;if(u==='grip')return v*g/100;if(u==='part')return v*g/2400;return NaN}
+function mToLength(m,u,g){if(u==='m')return m;if(u==='cm')return m*100;if(u==='mm')return m*1000;if(u==='qasabah')return m/3.5;if(u==='grip')return m*100/g;if(u==='part')return m*2400/g;return NaN}
+function calcLand(){
+ let g=Number($('grips').value)||0,p=Number($('parts').value)||0,cmGrip=Number($('gripMode').value),s2=Number($('side2').value),u=$('side2Unit').value;
+ if(p<0||p>23){$('landResult').innerHTML='عدد الأجزاء يجب أن يكون من 0 إلى 23.';return}
+ if(g<0||s2<=0){$('landResult').innerHTML='أدخل قيمًا صحيحة أكبر من الصفر.';return}
+ let firstCm=(g+p/24)*cmGrip,firstM=firstCm/100,secondM=lengthToM(s2,u,cmGrip),m2=firstM*secondM;
+ $('landResult').innerHTML=`<strong>${fmt(m2,6)} متر مربع</strong><div class="result-grid">
+ <div class="tile"><small>الضلع الأول</small><b>${fmt(firstCm,5)} سم</b></div>
+ <div class="tile"><small>الضلع الأول بالمتر</small><b>${fmt(firstM,7)} م</b></div>
+ <div class="tile"><small>الضلع الثاني بالمتر</small><b>${fmt(secondM,7)} م</b></div></div>${showArea(m2)}`;
+ save('حساب مساحة',`${g} قبضة و${p}/24 × ${s2} ${u}`,`${fmt(m2,8)} م²`)}
+function swapLand(){let first=(Number($('grips').value)+Number($('parts').value)/24)*Number($('gripMode').value)/100;let second=lengthToM(Number($('side2').value),$('side2Unit').value,Number($('gripMode').value));let v=$('grips').value;$('grips').value=Math.floor(second*100/Number($('gripMode').value));$('parts').value=Math.round((second*100/Number($('gripMode').value)-Number($('grips').value))*24);$('side2').value=fmt(first,6);$('side2Unit').value='m';calcLand()}
+function clearLand(){$('grips').value=0;$('parts').value=0;$('side2').value='';$('landResult').textContent='تم مسح الحقول.'}
+function convertLength(){let v=Number($('lenVal').value),g=Number($('lenGrip').value),m=lengthToM(v,$('lenFrom').value,g),r=mToLength(m,$('lenTo').value,g);$('lenResult').innerHTML=`<strong>${fmt(r,8)} ${lengthNames[$('lenTo').value]}</strong><div class="result-grid"><div class="tile"><small>بالمتر</small><b>${fmt(m,8)} م</b></div><div class="tile"><small>بالسنتيمتر</small><b>${fmt(m*100,8)} سم</b></div><div class="tile"><small>بالقصبة</small><b>${fmt(m/3.5,8)}</b></div></div>`;save('تحويل طول',`${v} ${lengthNames[$('lenFrom').value]}`,`${fmt(r,8)} ${lengthNames[$('lenTo').value]}`)}
+function convertArea(){let v=Number($('areaVal').value),m2=v*areaFactors[$('areaFrom').value],r=m2/areaFactors[$('areaTo').value];$('areaResult').innerHTML=`<strong>${fmt(r,8)} ${areaNames[$('areaTo').value]}</strong>${showArea(m2)}`;save('تحويل مساحة',`${v} ${areaNames[$('areaFrom').value]}`,`${fmt(r,8)} ${areaNames[$('areaTo').value]}`)}
+function reverseSelect(a,b){let x=$(a).value;$(a).value=$(b).value;$(b).value=x}
+function calcUnknownSide(){let area=Number($('targetArea').value)*areaFactors[$('targetUnit').value],known=Number($('knownSide').value);if(area<=0||known<=0){$('reverseResult').textContent='أدخل قيمًا أكبر من الصفر.';return}let unknown=area/known;$('reverseResult').innerHTML=`<strong>${fmt(unknown,8)} متر</strong><div class="result-grid"><div class="tile"><small>بالسنتيمتر</small><b>${fmt(unknown*100,6)} سم</b></div><div class="tile"><small>بالقصبة</small><b>${fmt(unknown/3.5,8)}</b></div></div>`;save('حساب الضلع المجهول',`${$('targetArea').value} ${areaNames[$('targetUnit').value]} ÷ ${known} م`,`${fmt(unknown,8)} م`)}
+function cmToGrip(){let cm=Number($('cmReverse').value),g=Number($('revGrip').value);if(cm<0){$('cmReverseResult').textContent='أدخل طولًا موجبًا.';return}let total=cm/g*24,whole=Math.floor(total+1e-10),parts=Math.round((total-whole)*1000000)/1000000;$('cmReverseResult').innerHTML=`<strong>${whole} قبضة و${fmt(parts,6)} جزء من 24</strong><div class="result-grid"><div class="tile"><small>عدد الأجزاء الكلي</small><b>${fmt(total*24,5)}</b></div><div class="tile"><small>الطول</small><b>${fmt(cm,6)} سم</b></div></div>`}
+function save(type,input,result){let h=JSON.parse(localStorage.getItem('landCalcHistory')||'[]');h.unshift({date:new Date().toLocaleString('ar-EG'),type,input,result});h=h.slice(0,100);localStorage.setItem('landCalcHistory',JSON.stringify(h));renderHistory()}
+function renderHistory(){let h=JSON.parse(localStorage.getItem('landCalcHistory')||'[]');$('historyList').innerHTML=h.length?`<table><tr><th>التاريخ</th><th>العملية</th><th>المدخلات</th><th>النتيجة</th></tr>${h.map(x=>`<tr><td>${x.date}</td><td>${x.type}</td><td>${x.input}</td><td>${x.result}</td></tr>`).join('')}</table>`:'<p class="note">لا توجد عمليات محفوظة بعد.</p>'}
+function clearHistory(){if(confirm('هل تريد مسح السجل؟')){localStorage.removeItem('landCalcHistory');renderHistory()}}
+function exportHistory(){let h=JSON.parse(localStorage.getItem('landCalcHistory')||'[]');let csv='Date,Operation,Input,Result\n'+h.map(x=>[x.date,x.type,x.input,x.result].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='Land-Calculator-History.csv';a.click();URL.revokeObjectURL(a.href)}
+let focused=null;document.querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>focused=el));
+function key(k){if(!focused)return;if(k==='clear')focused.value='';else if(k==='back')focused.value=focused.value.slice(0,-1);else focused.value+=k;focused.dispatchEvent(new Event('input'))}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
+renderHistory();
+</script>
+</body></html>
