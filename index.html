@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Mr Abdel Moez - Comprehensive Land Calculator</title>
+<title>Mr Abdel Moez - Smart Land Calculator</title>
 <style>
 :root{--navy:#14243a;--navy2:#233d5b;--gold:#d6a84f;--bg:#eef2f7;--ink:#172235;--muted:#65748b;--line:#d8e0ea;--green:#087f5b;--soft:#f7f9fc}
 *{box-sizing:border-box}
@@ -52,10 +52,23 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:23px}.result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.wrap{padding:0 10px 25px}.card{padding:14px;border-radius:14px}.tabs button{padding:11px 13px;font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid>div{padding:9px}label{font-size:12px;min-height:42px}input,select{height:44px;font-size:15px}.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile b{font-size:14px}.actions button{flex:1 1 42%}}
 @media(max-width:350px){.grid{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr 1fr}}
+
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.module-grid .tile{text-align:right}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field-row>div{min-width:0}
+.small-btn{padding:8px 12px!important;min-height:38px!important;font-size:13px}
+.plot-wrap{background:#f7fafc;border:1px solid var(--line);border-radius:14px;padding:12px;overflow:hidden}
+.plot-wrap svg{width:100%;height:auto;display:block;max-height:360px}
+.record{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.record-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:12px}
+@media(max-width:520px){.module-grid,.field-row{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
-<header><h1>Mr Abdel Moez</h1><p>الآلة الحاسبة الشاملة لقياس الأراضي وتحويل الوحدات</p><button id="installAppBtn" type="button" style="display:none;margin:10px auto 0;padding:10px 18px;border:1px solid #d6a84f;border-radius:12px;background:#d6a84f;color:#14243a;font-weight:bold;font-size:15px">تثبيت التطبيق على الهاتف</button></header>
+<header><h1>Mr Abdel Moez</h1><p>SMART LAND CALCULATOR — نظام حساب الأراضي والمساحات</p><button id="installAppBtn" type="button" style="display:none;margin:10px auto 0;padding:10px 18px;border:1px solid #d6a84f;border-radius:12px;background:#d6a84f;color:#14243a;font-weight:bold;font-size:15px">تثبيت التطبيق على الهاتف</button></header>
 <div class="wrap">
 <div class="tabs" id="tabs">
 <button class="active" data-tab="land">حاسبة المساحة</button>
@@ -64,6 +77,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <button data-tab="reverse">العكس والمساحة المطلوبة</button>
 <button data-tab="standards">جدول الوحدات</button>
 <button data-tab="history">السجل</button>
+<button data-tab="portfolio">دفتر الأراضي</button>
+<button data-tab="shares">التجميع والأنصبة</button>
+<button data-tab="plot">رسم الأرض</button>
+<button data-tab="reports">التقارير والنسخ الاحتياطي</button>
+
 </div>
 
 <section class="panel active" id="land">
@@ -72,7 +90,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <div class="grid">
 <div><label>عدد القبضات الكاملة للضلع الأول</label><input id="grips" type="number" min="0" step="1" value="2"></div>
 <div><label>عدد أجزاء القبضة (من 24)</label><input id="parts" type="number" min="0" max="23" step="1" value="9"></div>
-<div><label>نوع القبضة</label><select id="gripMode"><option value="14.5">القبضة العرفية 14.5 سم</option><option value="14.5833333333">القبضة الدقيقة (3.5م ÷ 24)</option></select></div>
+<div><label>نوع القبضة</label><select id="gripMode"><option value="14.5">القبضة العرفية 14.5 سم</option><option value="14.5833333333" selected>القبضة الدقيقة (3.5م ÷ 24)</option></select></div>
 <div><label>الضلع الثاني — القيمة</label><input id="side2" type="number" min="0" step="any" value="10"></div>
 <div><label>وحدة الضلع الثاني</label><select id="side2Unit"><option value="m">متر</option><option value="cm">سنتيمتر</option><option value="qasabah">قصبة</option><option value="grip">قبضة</option></select></div>
 </div>
@@ -101,7 +119,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <option value="grip">قبضة</option><option value="part">جزء قبضة (1/24)</option><option value="qasabah">قصبة</option><option value="m">متر</option><option value="cm">سنتيمتر</option><option value="mm">ملليمتر</option></select></div>
 <div><label>إلى وحدة</label><select id="lenTo">
 <option value="cm">سنتيمتر</option><option value="m">متر</option><option value="grip">قبضة</option><option value="part">جزء قبضة</option><option value="qasabah">قصبة</option><option value="mm">ملليمتر</option></select></div>
-<div><label>معيار القبضة</label><select id="lenGrip"><option value="14.5">14.5 سم عرفية</option><option value="14.5833333333">14.5833 سم دقيقة</option></select></div>
+<div><label>معيار القبضة</label><select id="lenGrip"><option value="14.5">14.5 سم عرفية</option><option value="14.5833333333" selected>14.5833 سم دقيقة</option></select></div>
 </div>
 <div class="actions"><button class="action" onclick="convertLength()">حوّل</button><button class="action secondary" onclick="reverseSelect('lenFrom','lenTo')">اعكس الاتجاه</button></div>
 <div class="result" id="lenResult">النتيجة تظهر هنا.</div>
@@ -136,7 +154,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <h2>تحويل طول بالسنتيمتر إلى قبضات وأجزاء</h2>
 <div class="grid">
 <div><label>الطول بالسنتيمتر</label><input id="cmReverse" type="number" step="any" value="34.4375"></div>
-<div><label>معيار القبضة</label><select id="revGrip"><option value="14.5">14.5 سم عرفية</option><option value="14.5833333333">14.5833 سم دقيقة</option></select></div>
+<div><label>معيار القبضة</label><select id="revGrip"><option value="14.5">14.5 سم عرفية</option><option value="14.5833333333" selected>14.5833 سم دقيقة</option></select></div>
 </div>
 <div class="actions"><button class="action" onclick="cmToGrip()">حوّل إلى قبضات وأجزاء</button></div>
 <div class="result" id="cmReverseResult"></div>
@@ -166,6 +184,75 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 </section>
 <footer>Mr Abdel Moez • Land Calculator • يعمل دون إنترنت ويحفظ السجل على نفس الجهاز والمتصفح</footer>
 </div>
+
+<section class="panel" id="portfolio">
+ <div class="card">
+  <h2>دفتر الأراضي المستقل</h2>
+  <p class="note">سجل مستقل لكل قطعة أرض مع الحفظ المحلي والنسخ الاحتياطي.</p>
+  <div class="grid">
+   <div><label>اسم الأرض / القطعة</label><input id="recName" placeholder="مثال: أرض الحاجر"></div>
+   <div><label>اسم المالك</label><input id="recOwner" placeholder="اسم المالك"></div>
+   <div><label>المنطقة / القرية</label><input id="recLocation" placeholder="القرية أو الناحية"></div>
+   <div><label>المساحة بالمتر المربع</label><input id="recArea" type="number" min="0" step="any"></div>
+  </div>
+  <div><label>ملاحظات</label><input id="recNotes" placeholder="تفاصيل إضافية"></div>
+  <div class="actions"><button class="action" onclick="saveLandRecord()">حفظ الأرض</button><button class="action secondary" onclick="clearRecordForm()">تفريغ الحقول</button></div>
+  <div id="recordsList"></div>
+ </div>
+</section>
+<section class="panel" id="shares">
+ <div class="card">
+  <h2>تقسيم الأرض وحساب الأنصبة</h2>
+  <div class="field-row">
+   <div><label>المساحة بالمتر المربع</label><input id="shareArea" type="number" min="0" step="any" value="4200"></div>
+   <div><label>عدد الأشخاص</label><input id="shareCount" type="number" min="1" step="1" value="4"></div>
+  </div>
+  <div class="actions"><button class="action" onclick="calculateEqualShares()">تقسيم بالتساوي</button></div>
+  <div id="shareResult" class="result">أدخل المساحة وعدد الأشخاص.</div>
+  <h3 style="margin-top:22px">تقسيم بنسب مختلفة</h3>
+  <p class="note">يجب أن يكون مجموع النسب 100%.</p>
+  <div id="customShares">
+   <div class="field-row share-person"><div><label>اسم الشخص الأول</label><input class="person-name" value="الشخص الأول"></div><div><label>النسبة %</label><input class="person-percent" type="number" min="0" value="50"></div></div>
+   <div class="field-row share-person"><div><label>اسم الشخص الثاني</label><input class="person-name" value="الشخص الثاني"></div><div><label>النسبة %</label><input class="person-percent" type="number" min="0" value="50"></div></div>
+  </div>
+  <div class="actions"><button class="action secondary" onclick="addSharePerson()">إضافة شخص</button><button class="action" onclick="calculateCustomShares()">حساب الأنصبة</button></div>
+  <div id="customShareResult" class="result">ستظهر تفاصيل الأنصبة هنا.</div>
+  <h3 style="margin-top:22px">تجميع مساحات عدة أراضٍ</h3>
+  <div id="aggregateInputs">
+   <div class="field-row aggregate-row"><div><label>اسم القطعة</label><input class="agg-name" value="القطعة الأولى"></div><div><label>المساحة م²</label><input class="agg-area" type="number" min="0" value="175"></div></div>
+   <div class="field-row aggregate-row"><div><label>اسم القطعة</label><input class="agg-name" value="القطعة الثانية"></div><div><label>المساحة م²</label><input class="agg-area" type="number" min="0" value="175"></div></div>
+  </div>
+  <div class="actions"><button class="action secondary" onclick="addAggregateRow()">إضافة قطعة</button><button class="action" onclick="calculateAggregate()">جمع المساحات</button></div>
+  <div id="aggregateResult" class="result">أضف مساحات القطع ثم احسب الإجمالي.</div>
+ </div>
+</section>
+<section class="panel" id="plot">
+ <div class="card">
+  <h2>رسم شكل الأرض وإظهار أبعادها</h2>
+  <p class="note">الرسم تخطيطي توضيحي وليس رفعًا مساحيًا معتمدًا.</p>
+  <div class="grid">
+   <div><label>شكل الأرض</label><select id="plotShape" onchange="drawPlot()"><option value="rect">مستطيل</option><option value="trap">شبه منحرف</option></select></div>
+   <div><label>الضلع السفلي / الطول (م)</label><input id="plotLength" type="number" min="0.01" value="40" oninput="drawPlot()"></div>
+   <div><label>العرض / الارتفاع (م)</label><input id="plotWidth" type="number" min="0.01" value="25" oninput="drawPlot()"></div>
+   <div><label>القاعدة العلوية لشبه المنحرف (م)</label><input id="plotTop" type="number" min="0.01" value="25" oninput="drawPlot()"></div>
+  </div>
+  <div class="plot-wrap"><svg id="plotSvg" viewBox="0 0 600 360" role="img" aria-label="رسم تخطيطي للأرض"></svg></div>
+  <div id="plotInfo" class="result">أدخل الأبعاد لمشاهدة الرسم.</div>
+ </div>
+</section>
+<section class="panel" id="reports">
+ <div class="card">
+  <h2>التقارير والتصدير والنسخ الاحتياطي</h2>
+  <div class="module-grid">
+   <div class="tile"><h3>تقرير PDF</h3><p class="note">استخدم الطباعة ثم اختر حفظ بصيغة PDF.</p><button class="action small-btn" onclick="printReport()">إنشاء / طباعة PDF</button></div>
+   <div class="tile"><h3>تصدير Excel</h3><p class="note">ملف CSV متوافق مع Excel.</p><button class="action small-btn" onclick="exportWorkbook()">تصدير Excel</button></div>
+   <div class="tile"><h3>نسخة احتياطية</h3><p class="note">تنزيل الأراضي والسجل في ملف JSON.</p><button class="action small-btn" onclick="backupData()">تنزيل نسخة احتياطية</button></div>
+   <div class="tile"><h3>استعادة البيانات</h3><p class="note">استعادة نسخة سابقة.</p><input id="restoreFile" type="file" accept="application/json,.json" onchange="restoreData(event)"></div>
+  </div>
+  <p class="note">الحفظ التلقائي على الجهاز والمتصفح نفسه. استخدم النسخ الاحتياطي لنقل البيانات إلى جهاز آخر.</p>
+ </div>
+</section>
+
 <script>
 const $=id=>document.getElementById(id);
 const gripCm=()=>Number($('gripMode')?.value||$('lenGrip')?.value||14.5);
@@ -207,6 +294,61 @@ let focused=null;document.querySelectorAll('input').forEach(el=>el.addEventListe
 function key(k){if(!focused)return;if(k==='clear')focused.value='';else if(k==='back')focused.value=focused.value.slice(0,-1);else focused.value+=k;focused.dispatchEvent(new Event('input'))}
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
 renderHistory();
+
+const landStoreKey='mabm_smart_land_records_v1';
+function readRecords(){try{return JSON.parse(localStorage.getItem(landStoreKey)||'[]')}catch(e){return []}}
+function writeRecords(rows){localStorage.setItem(landStoreKey,JSON.stringify(rows));renderRecords()}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveLandRecord(){
+ const name=$('recName').value.trim(),area=Number($('recArea').value);
+ if(!name||!(area>0)){alert('أدخل اسم الأرض ومساحة صحيحة أكبر من صفر.');return}
+ const rows=readRecords();rows.unshift({id:Date.now(),name,owner:$('recOwner').value.trim(),location:$('recLocation').value.trim(),area,notes:$('recNotes').value.trim(),created:new Date().toISOString()});
+ writeRecords(rows);clearRecordForm();
+}
+function clearRecordForm(){['recName','recOwner','recLocation','recArea','recNotes'].forEach(id=>$(id).value='')}
+function renderRecords(){
+ const box=$('recordsList');if(!box)return;const rows=readRecords();
+ box.innerHTML=rows.length?rows.map(r=>`<div class="record"><div class="record-head"><b>${esc(r.name)}</b><span class="muted">${new Date(r.created).toLocaleDateString('ar-EG')}</span></div><div>المالك: ${esc(r.owner||'—')} | المنطقة: ${esc(r.location||'—')}</div><div>المساحة: <b>${fmt(r.area,4)} م²</b></div><div class="muted">${esc(r.notes||'')}</div><div class="actions"><button class="action secondary small-btn" onclick="loadRecord(${r.id})">تحميل البيانات</button><button class="action secondary small-btn" onclick="deleteRecord(${r.id})">حذف</button></div></div>`).join(''):'<p class="note">لا توجد أراضٍ محفوظة حتى الآن.</p>';
+}
+function loadRecord(id){const r=readRecords().find(x=>x.id===id);if(!r)return;$('recName').value=r.name;$('recOwner').value=r.owner;$('recLocation').value=r.location;$('recArea').value=r.area;$('recNotes').value=r.notes;window.scrollTo({top:0,behavior:'smooth'})}
+function deleteRecord(id){if(confirm('هل تريد حذف سجل الأرض؟'))writeRecords(readRecords().filter(x=>x.id!==id))}
+function areaText(m){let f=Math.floor(m/4200),r=m-f*4200,q=Math.floor(r/175),s=(r-q*175)/(175/24);return `${fmt(m,4)} م² = ${f} فدان، ${q} قيراط، ${fmt(s,4)} سهم`}
+function calculateEqualShares(){
+ const a=Number($('shareArea').value),n=Math.floor(Number($('shareCount').value));if(!(a>0&&n>0)){alert('أدخل مساحة وعدد أشخاص صحيحين.');return}
+ const each=a/n;$('shareResult').innerHTML=`<strong>نصيب كل شخص: ${fmt(each,6)} م²</strong><p>${areaText(each)}</p><table><tr><th>الشخص</th><th>المساحة م²</th><th>النسبة</th></tr>${Array.from({length:n},(_,i)=>`<tr><td>${i+1}</td><td>${fmt(each,4)}</td><td>${fmt(100/n,4)}%</td></tr>`).join('')}</table>`;
+}
+function addSharePerson(){const d=document.createElement('div');d.className='field-row share-person';d.innerHTML='<div><label>اسم الشخص</label><input class="person-name" placeholder="اسم الشخص"></div><div><label>النسبة %</label><input class="person-percent" type="number" min="0" value="0"></div>'; $('customShares').appendChild(d)}
+function calculateCustomShares(){
+ const a=Number($('shareArea').value),ps=[...document.querySelectorAll('.share-person')].map(x=>({n:x.querySelector('.person-name').value||'بدون اسم',p:Number(x.querySelector('.person-percent').value)})),sum=ps.reduce((v,x)=>v+x.p,0);
+ if(!(a>0)||ps.some(x=>x.p<0)||Math.abs(sum-100)>0.0001){$('customShareResult').textContent=`يجب أن يكون مجموع النسب 100%. المجموع الحالي ${fmt(sum,4)}%.`;return}
+ $('customShareResult').innerHTML=`<strong>إجمالي المساحة: ${fmt(a,4)} م²</strong><table><tr><th>الاسم</th><th>النسبة</th><th>المساحة م²</th></tr>${ps.map(x=>`<tr><td>${esc(x.n)}</td><td>${fmt(x.p,3)}%</td><td>${fmt(a*x.p/100,4)}</td></tr>`).join('')}</table>`;
+}
+function addAggregateRow(){const d=document.createElement('div');d.className='field-row aggregate-row';d.innerHTML='<div><label>اسم القطعة</label><input class="agg-name" placeholder="اسم القطعة"></div><div><label>المساحة م²</label><input class="agg-area" type="number" min="0" value="0"></div>'; $('aggregateInputs').appendChild(d)}
+function calculateAggregate(){
+ const rs=[...document.querySelectorAll('.aggregate-row')].map(x=>({n:x.querySelector('.agg-name').value||'قطعة',a:Number(x.querySelector('.agg-area').value)}));
+ if(rs.some(x=>!Number.isFinite(x.a)||x.a<0)){alert('راجع قيم المساحات.');return}
+ const total=rs.reduce((v,x)=>v+x.a,0);$('aggregateResult').innerHTML=`<strong>الإجمالي: ${fmt(total,4)} م²</strong><p>${areaText(total)}</p><table><tr><th>القطعة</th><th>المساحة م²</th></tr>${rs.map(x=>`<tr><td>${esc(x.n)}</td><td>${fmt(x.a,4)}</td></tr>`).join('')}</table>`;
+}
+function drawPlot(){
+ const L=Number($('plotLength').value),W=Number($('plotWidth').value),T=Number($('plotTop').value),trap=$('plotShape').value==='trap',svg=$('plotSvg');
+ if(!(L>0&&W>0)){svg.innerHTML='';$('plotInfo').textContent='أدخل أبعادًا أكبر من صفر.';return}
+ const ratio=trap?Math.max(.1,Math.min(.9,T/L)):1,pts=trap?[[100,70],[100+400*ratio,70],[500,290],[100,290]]:[[100,70],[500,70],[500,290],[100,290]],area=trap?(L+T)*W/2:L*W;
+ svg.innerHTML=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#dcebdc" stroke="#245b46" stroke-width="4"/><text x="300" y="45" text-anchor="middle" fill="#17365d" font-size="18">${trap?'القاعدة العلوية '+fmt(T,2)+' م':fmt(L,2)+' م'}</text><text x="300" y="330" text-anchor="middle" fill="#17365d" font-size="18">${fmt(L,2)} م</text><text x="535" y="185" text-anchor="middle" fill="#17365d" font-size="18">${fmt(W,2)} م</text><text x="300" y="180" text-anchor="middle" fill="#17365d" font-size="20">${fmt(area,2)} م²</text>`;
+ $('plotInfo').innerHTML=`<strong>المساحة: ${fmt(area,4)} م²</strong><p>${areaText(area)}</p><p class="note">رسم توضيحي غير مقياسي. في شبه المنحرف تُعامل القيمة المدخلة كقاعدة علوية والضلع السفلي كقاعدة سفلية والبعد كارتفاع.</p>`;
+}
+function dl(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function backupData(){const data={app:'Mr Abdel Moez Smart Land Calculator',version:1,records:readRecords(),history:JSON.parse(localStorage.getItem('landCalcHistory')||'[]'),exportedAt:new Date().toISOString()};dl(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'Mr_Abdel_Moez_Land_Backup.json')}
+function restoreData(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.records)||!Array.isArray(d.history))throw 0;if(!confirm('سيتم استبدال بيانات دفتر الأراضي والسجل. متابعة؟'))return;localStorage.setItem(landStoreKey,JSON.stringify(d.records));localStorage.setItem('landCalcHistory',JSON.stringify(d.history));renderRecords();renderHistory();alert('تمت الاستعادة.')}catch(x){alert('ملف النسخة الاحتياطية غير صالح.')}};r.readAsText(f);e.target.value=''}
+function exportWorkbook(){
+ const rs=readRecords(),hs=JSON.parse(localStorage.getItem('landCalcHistory')||'[]'),rows=[['دفتر الأراضي'],['الاسم','المالك','المنطقة','المساحة م²','ملاحظات','التاريخ'],...rs.map(x=>[x.name,x.owner,x.location,x.area,x.notes,x.created]),[],['سجل العمليات'],['التاريخ','العملية','المدخلات','النتيجة'],...hs.map(x=>[x.date,x.type,x.input,x.result])];
+ const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');dl(new Blob([csv],{type:'text/csv;charset=utf-8'}),'Mr_Abdel_Moez_Land_Report.csv');
+}
+function printReport(){
+ const rs=readRecords(),hs=JSON.parse(localStorage.getItem('landCalcHistory')||'[]'),w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ المنبثقة لطباعة التقرير.');return}
+ w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>تقرير الأراضي</title><style>body{font-family:Tahoma;padding:24px;color:#172235}h1,h2{color:#17365d}table{width:100%;border-collapse:collapse;margin:14px 0}td,th{border:1px solid #ccd5df;padding:8px;text-align:right}th{background:#edf2f7}</style><h1>Mr Abdel Moez – Smart Land Calculator</h1><h2>دفتر الأراضي</h2><table><tr><th>الأرض</th><th>المالك</th><th>المنطقة</th><th>المساحة م²</th><th>ملاحظات</th></tr>${rs.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.owner)}</td><td>${esc(x.location)}</td><td>${fmt(x.area,4)}</td><td>${esc(x.notes)}</td></tr>`).join('')}</table><h2>سجل العمليات</h2><table><tr><th>التاريخ</th><th>العملية</th><th>المدخلات</th><th>النتيجة</th></tr>${hs.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.input)}</td><td>${esc(x.result)}</td></tr>`).join('')}</table><script>window.onload=()=>window.print()</script>`);
+ w.document.close();
+}
+
 </script>
 
 <script>
@@ -236,4 +378,5 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 </script>
 
+<script>renderRecords();drawPlot();</script>
 </body></html>
