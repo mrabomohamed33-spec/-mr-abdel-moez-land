@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mr-abdel-moez-smart-land-calculator-v3';
+const CACHE_NAME = 'mr-abdel-moez-smart-land-calculator-color3d-v6';
 const APP_FILES = [
   './',
   './index.html',
