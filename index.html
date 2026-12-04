@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Mr Abdel Moez - Smart Land Calculator</title>
+<title>Mr Abdel Moez | Smart Land Studio</title>
 <style>
 :root{--navy:#14243a;--navy2:#233d5b;--gold:#d6a84f;--bg:#eef2f7;--ink:#172235;--muted:#65748b;--line:#d8e0ea;--green:#087f5b;--soft:#f7f9fc}
 *{box-sizing:border-box}
@@ -509,13 +509,180 @@ footer{padding:14px 8px!important}
  .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 
+
+/* ===== SMART LAND STUDIO | WORLD-CLASS PRODUCT EXPERIENCE ===== */
+:root{
+ --studio-deep:#10263e;--studio-blue:#245b83;--studio-cyan:#4c91a8;
+ --studio-gold:#cda45a;--studio-paper:#f4f7fb;--studio-ink:#1c3047;
+ --studio-muted:#718197;--studio-border:#dce5ef;
+}
+html{background:#edf2f7}
+body{
+ background:
+ radial-gradient(ellipse at 90% 0%,rgba(72,139,170,.12),transparent 32%),
+ radial-gradient(ellipse at 0% 22%,rgba(205,164,90,.10),transparent 26%),
+ linear-gradient(160deg,#edf3f8 0%,#f8fafc 52%,#edf2f7 100%);
+ color:var(--studio-ink);
+}
+.brand-header{
+ min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:26px 18px 30px!important;text-align:center!important;isolation:isolate;
+ background:linear-gradient(118deg,#0c1e32 0%,#163653 48%,#245675 100%)!important;
+ border-bottom:4px solid var(--studio-gold)!important;
+ box-shadow:0 14px 34px rgba(12,31,52,.19)!important;
+}
+.brand-header:before{
+ content:"";position:absolute;z-index:-1;width:300px;height:300px;left:-100px;top:-190px;
+ border:1px solid #ffffff20;border-radius:50%;
+ box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;
+}
+.brand-header:after{
+ content:"";position:absolute;z-index:-1;width:240px;height:240px;right:-90px;bottom:-180px;
+ border:1px solid #ffffff20;border-radius:50%;
+ box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05;
+}
+.brand-kicker{font-size:10px;letter-spacing:2.5px;font-weight:800;color:#d8bd85;margin-bottom:8px}
+.brand-kicker span{padding:0 7px;color:#78a6bb}
+.brand-header h1{font-size:clamp(27px,5vw,40px)!important;letter-spacing:.2px!important}
+.brand-header p{font-size:14px!important;color:#d9e6f0!important;max-width:620px}
+.studio-overview{
+ display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);
+ gap:16px;align-items:stretch;margin:0 0 15px;
+}
+.studio-welcome{
+ padding:19px 21px;border-radius:18px;color:#fff;
+ background:linear-gradient(120deg,#1b3c59,#285b7b);
+ border:1px solid #315f7e;box-shadow:0 5px 0 #d4e0e9,0 12px 24px #18395518;
+ position:relative;overflow:hidden;
+}
+.studio-welcome:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff20;border-radius:50%;left:-55px;bottom:-120px;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff05}
+.studio-welcome .eyebrow{font-size:11px;color:#e5c783;font-weight:800;letter-spacing:.5px}
+.studio-welcome h2{font-size:clamp(17px,2.6vw,22px)!important;color:#fff!important;border:0!important;padding:0!important;margin:5px 0!important}
+.studio-welcome h2:after{display:none}
+.studio-welcome p{font-size:12px;color:#d6e4ee;line-height:1.8;margin:0;max-width:560px}
+.studio-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.highlight{
+ min-width:0;padding:12px 8px;border-radius:15px;text-align:center;
+ background:linear-gradient(145deg,#fff,#edf3f8);border:1px solid #dce5ef;
+ box-shadow:0 4px 0 #dce5ed,0 8px 16px #142a4510;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;
+}
+.highlight-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#e7f0f6;color:#245b83;font-size:19px}
+.highlight b{font-size:12px;color:#1b3b58}
+.highlight small{font-size:10px;color:#718197}
+.tabs{
+ background:rgba(244,247,251,.92)!important;border:1px solid #e0e8f0;
+ border-radius:16px;box-shadow:0 5px 15px #1734510b;
+}
+.tabs button{position:relative;padding-inline:14px 14px!important}
+.tabs button:before{font-size:14px;margin-left:6px;vertical-align:-1px;opacity:.9}
+.tabs button[data-tab="land"]:before{content:"▦"}
+.tabs button[data-tab="length"]:before{content:"↔"}
+.tabs button[data-tab="area"]:before{content:"▧"}
+.tabs button[data-tab="reverse"]:before{content:"⌁"}
+.tabs button[data-tab="standards"]:before{content:"▤"}
+.tabs button[data-tab="history"]:before{content:"◷"}
+.tabs button[data-tab="portfolio"]:before{content:"▣"}
+.tabs button[data-tab="shares"]:before{content:"◫"}
+.tabs button[data-tab="plot"]:before{content:"⌖"}
+.tabs button[data-tab="reports"]:before{content:"⇧"}
+.panel{scroll-margin-top:85px}
+.panel.active{animation:studioEnter .24s ease-out}
+@keyframes studioEnter{from{opacity:.6;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.card{border-radius:18px!important}
+.card h2{display:flex;align-items:center;gap:9px}
+.card h2:before{content:"";display:inline-block;flex:0 0 5px;height:22px;border-radius:6px;background:linear-gradient(180deg,#d6b66f,#477fa1)}
+.result{position:relative}
+.result:before{content:"نتيجة الحساب";display:block;font-size:10px;font-weight:800;letter-spacing:.6px;color:#6a8194;margin-bottom:4px}
+.result strong{letter-spacing:.1px}
+button,.tile,.highlight,.record,.grid>div,.field-row>div{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cda45a55!important;outline-offset:2px}
+footer{border-top:1px solid #dce5ef;margin-top:14px}
+@media(max-width:700px){
+ .brand-header{min-height:160px;padding:22px 12px 24px!important}
+ .brand-kicker{font-size:9px;letter-spacing:1.7px}
+ .studio-overview{grid-template-columns:1fr;gap:9px;margin-bottom:10px}
+ .studio-welcome{padding:14px 15px;border-radius:14px}
+ .studio-highlights{gap:6px}
+ .highlight{padding:8px 4px;border-radius:12px}
+ .highlight-icon{width:25px;height:25px;font-size:16px}
+ .highlight b{font-size:11px}
+ .highlight small{font-size:9px}
+ .tabs{border-radius:13px}
+ .tabs button:before{margin-left:4px}
+}
+@media(max-width:390px){
+ .studio-welcome p{font-size:11px}
+ .highlight{padding:7px 2px}
+ .highlight small{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.panel.active{animation:none}}
+
+
+/* ANDROID APP DESIGN SYSTEM V9 */
+:root{--a-ink:#172b42;--a-navy:#10263e;--a-blue:#245575;--a-gold:#d0ad69;--a-muted:#8090a1;--a-bg:#eef2f7}
+html,body{min-height:100%;background:var(--a-bg)!important}
+body{background:radial-gradient(circle at 85% 0%,#dceaf3 0,transparent 30%),linear-gradient(150deg,#edf2f7,#f9fbfd 55%,#eaf0f6)!important;color:var(--a-ink)}
+.brand-header{display:none!important}
+.wrap{max-width:1320px!important;margin:0 auto!important;padding:0 18px 35px!important}
+.android-appbar{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;margin:0 -18px;background:linear-gradient(110deg,#0e2238,#1e4969);color:#fff;box-shadow:0 6px 20px #10263d25}
+.android-brand{display:flex;align-items:center;gap:10px}.android-logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#f1d79e;font-weight:900;background:linear-gradient(145deg,#396984,#10263e);border:1px solid #ffffff35;box-shadow:0 3px 0 #091a2b}
+.android-brand div{display:flex;flex-direction:column;gap:2px}.android-brand b{font-size:12px;letter-spacing:1.3px}.android-brand small{font-size:10px;color:#c4d4e0}
+.app-status{font-size:9px;letter-spacing:.7px;color:#d5c18f;font-weight:800}
+.android-welcome{display:flex;justify-content:space-between;align-items:center;padding:22px 5px 16px}
+.android-welcome small{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#a27e3e}
+.android-welcome h2{font-size:23px;color:#193b59;margin:5px 0 2px;border:0;padding:0}.android-welcome h2:after{display:none}
+.android-welcome p{font-size:12px;color:#7b8b9b;margin:0}
+.welcome-mark{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#2b5d7c,#10263e);color:#f1d79e;font-weight:900;box-shadow:0 5px 0 #d6e0e9,0 10px 20px #17345120}
+.tabs{position:sticky!important;top:0;z-index:25;display:flex;gap:5px!important;overflow-x:auto!important;padding:7px!important;margin:0 0 14px!important;border:1px solid #e0e7ee!important;border-radius:15px!important;background:#ffffffed!important;backdrop-filter:blur(15px);box-shadow:0 5px 16px #1734510d!important}
+.tabs button{flex:0 0 auto;min-height:38px!important;padding:8px 12px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#63788c!important;box-shadow:none!important;font-size:12px!important}
+.tabs button.active{background:linear-gradient(145deg,#2b5d7c,#112b44)!important;color:white!important;box-shadow:0 3px 0 #0b1e30,0 6px 12px #112b4425!important}
+.panel{scroll-margin-top:70px}
+.panel .card{border-radius:19px!important;padding:20px!important;background:linear-gradient(145deg,#fff,#fbfcfe)!important;border:1px solid #e0e8f0!important;box-shadow:0 5px 0 #e3e9ef,0 12px 27px #112b4410!important}
+.panel .card h2{font-size:19px!important;color:#1b3c59!important}
+.grid>div,.field-row>div{background:#f7f9fc!important;border:1px solid #e5ebf1!important;box-shadow:inset 0 1px #fff!important}
+input,select,textarea{border-radius:11px!important;background:#fff!important}
+button.action{border-radius:12px!important;background:linear-gradient(145deg,#285777,#10263e)!important;box-shadow:0 4px 0 #0b1e30,0 7px 13px #10263d20!important}
+button.gold{background:linear-gradient(145deg,#e3c985,#bd9145)!important;color:#182b40!important}
+.android-bottom-nav{display:none}
+@media(max-width:760px){
+ .wrap{padding:0 9px 95px!important}
+ .android-appbar{margin:0 -9px;padding:11px 14px;position:sticky;top:0;z-index:50}
+ .android-logo{width:36px;height:36px;border-radius:11px}
+ .app-status{font-size:8px}
+ .android-welcome{padding:16px 5px 12px}
+ .android-welcome h2{font-size:19px}
+ .android-welcome p{font-size:10px}
+ .welcome-mark{width:43px;height:43px;border-radius:14px;font-size:13px}
+ .tabs{position:relative!important;top:auto!important;margin-bottom:10px!important;padding:5px!important}
+ .tabs button{min-height:34px!important;padding:7px 9px!important;font-size:11px!important}
+ .panel .card{padding:13px!important;border-radius:15px!important;margin-bottom:9px!important}
+ .panel .card h2{font-size:16px!important}
+ .android-bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;left:9px;right:9px;bottom:max(8px,env(safe-area-inset-bottom));z-index:100;padding:7px 5px calc(7px + env(safe-area-inset-bottom));border-radius:18px;background:#10263ef5;border:1px solid #ffffff22;box-shadow:0 8px 28px #0b1e3050;backdrop-filter:blur(18px)}
+ .bottom-item{border:0;background:transparent;color:#b6c5d1;min-height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+ .bottom-item span{font-size:19px;line-height:1}.bottom-item small{font-size:9px;font-weight:700}
+ .bottom-item.active{background:linear-gradient(145deg,#356785,#1a3d5a);color:#fff;box-shadow:inset 0 1px #ffffff30}
+ footer{padding-bottom:10px!important}
+}
+@media(min-width:761px){.android-appbar{border-radius:0 0 16px 16px}.android-welcome,.tabs,.panel{max-width:1160px;margin-left:auto!important;margin-right:auto!important}}
+
 </style>
 </head>
 <body>
-<header><h1>Mr Abdel Moez</h1><p>SMART LAND CALCULATOR — نظام حساب الأراضي والمساحات</p><button id="installAppBtn" type="button" style="display:none;margin:10px auto 0;padding:10px 18px;border:1px solid #d6a84f;border-radius:12px;background:#d6a84f;color:#14243a;font-weight:bold;font-size:15px">تثبيت التطبيق على الهاتف</button></header>
+<header class="brand-header"><div class="brand-kicker">SMART LAND STUDIO <span>•</span> FIELD &amp; PROPERTY TOOLS</div><h1>Mr Abdel Moez</h1><p>منصة ذكية متكاملة لقياس الأراضي وإدارة المساحات والأنصبة</p><button id="installAppBtn" type="button" style="display:none;margin:10px auto 0;padding:10px 18px;border:1px solid #d6a84f;border-radius:12px;background:#d6a84f;color:#14243a;font-weight:bold;font-size:15px">تثبيت التطبيق على الهاتف</button></header>
 <div class="wrap">
+<div class="studio-overview" aria-label="ملخص المنصة">
+ <div class="studio-welcome"><span class="eyebrow">مساحة عملك الذكية</span><h2>كل قياسات أرضك… في مكان واحد</h2><p>احسب، حوّل، احفظ، قسّم، واجمع بيانات الأراضي من واجهة واحدة سهلة وسريعة.</p></div>
+ <div class="studio-highlights">
+  <div class="highlight"><span class="highlight-icon">⌗</span><b>10 أدوات</b><small>للحساب والإدارة</small></div>
+  <div class="highlight"><span class="highlight-icon">▣</span><b>دفتر مستقل</b><small>لكل قطعة أرض</small></div>
+  <div class="highlight"><span class="highlight-icon">◈</span><b>حفظ محلي</b><small>مع نسخة احتياطية</small></div>
+ </div>
+</div>
+<div class="android-appbar"><div class="android-brand"><span class="android-logo">MA</span><div><b>SMART LAND</b><small>Mr Abdel Moez</small></div></div><span class="app-status">● OFFLINE READY</span></div>
+<div class="android-welcome"><div><small>SMART LAND WORKSPACE</small><h2>مساحة عملك الذكية</h2><p>كل أدوات قياس وإدارة الأراضي في مكان واحد</p></div><div class="welcome-mark">MA</div></div>
 <div class="tabs" id="tabs">
-<button class="active" data-tab="land">حاسبة المساحة</button>
+<button class="active" data-tab="land" aria-label="حاسبة المساحة</button>
 <button data-tab="length">تحويل الأطوال</button>
 <button data-tab="area">تحويل المساحات</button>
 <button data-tab="reverse">العكس والمساحة المطلوبة</button>
@@ -527,6 +694,13 @@ footer{padding:14px 8px!important}
 <button data-tab="reports">التقارير والنسخ الاحتياطي</button>
 
 </div>
+<nav class="android-bottom-nav" aria-label="التنقل الرئيسي">
+<button class="bottom-item active" data-tab="land"><span>▦</span><small>الرئيسية</small></button>
+<button class="bottom-item" data-tab="portfolio"><span>▣</span><small>أراضي</small></button>
+<button class="bottom-item" data-tab="shares"><span>◫</span><small>أنصبة</small></button>
+<button class="bottom-item" data-tab="plot"><span>⌖</span><small>رسم</small></button>
+<button class="bottom-item" data-tab="reports"><span>⇧</span><small>ملفات</small></button>
+</nav>
 
 <section class="panel active" id="land">
 <div class="card">
@@ -534,7 +708,7 @@ footer{padding:14px 8px!important}
 <div class="grid">
 <div><label>عدد القبضات الكاملة للضلع الأول</label><input id="grips" type="number" min="0" step="1" value="2"></div>
 <div><label>عدد أجزاء القبضة (من 24)</label><input id="parts" type="number" min="0" max="23" step="1" value="9"></div>
-<div><label>نوع القبضة</label><select id="gripMode"><option value="14.5">القبضة العرفية 14.5 سم</option><option value="14.5833333333" selected>القبضة الدقيقة (3.5م ÷ 24)</option></select></div>
+<div><label>نوع القبضة</label><select id="gripMode"><option value="14.5" selected>القبضة المعتمدة 14.5 سم</option></select></div>
 <div><label>الضلع الثاني — القيمة</label><input id="side2" type="number" min="0" step="any" value="10"></div>
 <div><label>وحدة الضلع الثاني</label><select id="side2Unit"><option value="m">متر</option><option value="cm">سنتيمتر</option><option value="qasabah">قصبة</option><option value="grip">قبضة</option></select></div>
 </div>
@@ -563,7 +737,7 @@ footer{padding:14px 8px!important}
 <option value="grip">قبضة</option><option value="part">جزء قبضة (1/24)</option><option value="qasabah">قصبة</option><option value="m">متر</option><option value="cm">سنتيمتر</option><option value="mm">ملليمتر</option></select></div>
 <div><label>إلى وحدة</label><select id="lenTo">
 <option value="cm">سنتيمتر</option><option value="m">متر</option><option value="grip">قبضة</option><option value="part">جزء قبضة</option><option value="qasabah">قصبة</option><option value="mm">ملليمتر</option></select></div>
-<div><label>معيار القبضة</label><select id="lenGrip"><option value="14.5">14.5 سم عرفية</option><option value="14.5833333333" selected>14.5833 سم دقيقة</option></select></div>
+<div><label>معيار القبضة</label><select id="lenGrip"><option value="14.5" selected>القبضة المعتمدة 14.5 سم</option></select></div>
 </div>
 <div class="actions"><button class="action" onclick="convertLength()">حوّل</button><button class="action secondary" onclick="reverseSelect('lenFrom','lenTo')">اعكس الاتجاه</button></div>
 <div class="result" id="lenResult">النتيجة تظهر هنا.</div>
@@ -598,7 +772,7 @@ footer{padding:14px 8px!important}
 <h2>تحويل طول بالسنتيمتر إلى قبضات وأجزاء</h2>
 <div class="grid">
 <div><label>الطول بالسنتيمتر</label><input id="cmReverse" type="number" step="any" value="34.4375"></div>
-<div><label>معيار القبضة</label><select id="revGrip"><option value="14.5">14.5 سم عرفية</option><option value="14.5833333333" selected>14.5833 سم دقيقة</option></select></div>
+<div><label>معيار القبضة</label><select id="revGrip"><option value="14.5" selected>القبضة المعتمدة 14.5 سم</option></select></div>
 </div>
 <div class="actions"><button class="action" onclick="cmToGrip()">حوّل إلى قبضات وأجزاء</button></div>
 <div class="result" id="cmReverseResult"></div>
@@ -613,10 +787,12 @@ footer{padding:14px 8px!important}
 <tr><td>1 قيراط</td><td>175 م²</td><td>24 سهم</td></tr>
 <tr><td>1 سهم</td><td>7.2916667 م²</td><td>24 بهم</td></tr>
 <tr><td>1 بهم</td><td>0.3038194 م²</td><td>جزء من السهم</td></tr>
-<tr><td>1 قصبة</td><td>3.5 متر</td><td>24 قبضة دقيقة</td></tr>
-<tr><td>القبضة العرفية</td><td>14.5 سم</td><td>مقسمة إلى 24 جزءًا</td></tr>
-<tr><td>القبضة الدقيقة</td><td>14.583333 سم</td><td>3.5 متر ÷ 24</td></tr>
-<tr><td>1 جزء قبضة عرفية</td><td>0.6041667 سم</td><td>14.5 ÷ 24</td></tr>
+<tr><td>1 قصبة طولية</td><td>3.5 متر</td><td>وحدة مستقلة</td></tr>
+<tr><td>1 قبضة</td><td>14.5 سم</td><td>المعيار المعتمد</td></tr>
+<tr><td>نصف قبضة</td><td>7.25 سم</td><td>14.5 ÷ 2</td></tr>
+<tr><td>ربع قبضة</td><td>3.625 سم</td><td>14.5 ÷ 4</td></tr>
+<tr><td>عُشر القبضة</td><td>1.45 سم</td><td>14.5 ÷ 10</td></tr>
+<tr><td>1/24 قبضة</td><td>0.6041667 سم</td><td>14.5 ÷ 24</td></tr>
 <tr><td>1 قصبة مربعة</td><td>12.25 م²</td><td>3.5 × 3.5</td></tr>
 </tbody></table>
 <p class="note">هذه القيم المحلية مبنية على المقاييس التي حددتها أنت، وقد تختلف وحدات القياس العرفية من منطقة لأخرى. عند حساب المساحة يجب إدخال بُعدين؛ لا يمكن تحويل طول واحد إلى مساحة وحده.</p>
@@ -823,4 +999,15 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 </script>
 
 <script>renderRecords();drawPlot();</script>
+<script>document.addEventListener('click',function(e){const b=e.target.closest('.bottom-item');if(!b)return;const id=b.dataset.tab;document.querySelectorAll('.bottom-item').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));});</script>
+<section class="card" id="grip-standard-update" style="margin-top:18px">
+<h2>مقياس القبضة المعتمد</h2>
+<table><thead><tr><th>الوحدة</th><th>قيمتها</th></tr></thead><tbody>
+<tr><td>1 قبضة</td><td>14.5 سم</td></tr>
+<tr><td>نصف قبضة</td><td>7.25 سم</td></tr>
+<tr><td>ربع قبضة</td><td>3.625 سم</td></tr>
+<tr><td>عُشر القبضة</td><td>1.45 سم</td></tr>
+</tbody></table>
+<p>القصبة الطولية وحدة مستقلة: 1 قصبة = 3.5 متر.</p>
+</section>
 </body></html>
